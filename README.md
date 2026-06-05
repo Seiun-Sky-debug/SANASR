@@ -4,7 +4,7 @@
 
 This repository provides the **minimal training-code release** of SANA-SR. It follows the paper implementation while intentionally keeping only the lowest-level training pipeline required to reproduce the main method. Testing code, pretrained models, complete benchmark scripts, and demos are listed as TODOs and will be released separately.
 
-[[Paper]] [[Project Page]] [[Pretrained Models]]
+[[Paper](https://arxiv.org/abs/2605.23451)] [[Project Page]] [[Pretrained Models]]
 
 ## News
 
