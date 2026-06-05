@@ -9,7 +9,7 @@ This repository provides the **minimal training-code release** of SANA-SR. It fo
 ## News
 
 - **2026-05-12:** This repo is released.
-
+- **2026-06-05:** The pulished paper link is released
 ---
 
 ## Abstract
