@@ -10,6 +10,7 @@ This repository provides the **minimal training-code release** of SANA-SR. It fo
 
 - **2026-05-12:** This repo is released.
 - **2026-06-05:** The pulished paper link is released
+- **2026-09-25:** The paper was aaceepted by NeurIPS 2026!
 ---
 
 ## Abstract
