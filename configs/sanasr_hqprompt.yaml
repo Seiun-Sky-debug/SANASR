@@ -25,7 +25,6 @@ training:
   # Main SANA-SR one-step generation setting.
   gen_timestep: 900
   num_train_timesteps: 1000
-  # OSEDiff distribution matching samples broad timesteps in [20, 980).
   noise_t_min: 70
   noise_t_max: 650
   max_grad_norm: 1.0
@@ -42,7 +41,7 @@ data:
   hq_dir: "<TRAIN_HQ_DIR>"
   lq_dir: ""
   use_osediff_degradation: true
-  realsr_train_hq_dir: "<REALSR_TRAIN_HQ_DIR>"
+  realsr_train_hq_dir: ""
   realsr_use_osediff_degradation: true
   image_size: 512
   scale_factor: 4
@@ -53,4 +52,3 @@ logging:
   log_interval: 50
   save_interval: 5000
   use_tensorboard: true
-

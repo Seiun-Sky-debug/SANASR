@@ -1,0 +1,29 @@
+model:
+  sana_path: "<SANA_PATH>"
+
+training:
+  batch_size: 1
+  lambda_l2: 1.0
+  lambda_lpips: 2.0
+  lambda_vsd: 1.0
+  img_loss_batch_size: 1
+  gen_timestep: 900
+  num_train_timesteps: 1000
+  noise_t_min: 70
+  noise_t_max: 650
+
+prompting:
+  prompt_source: "hq"
+  ram_path: "<RAM_PATH>"
+  ram_ft_path: "<DAPE_PATH>"
+  prompt_suffix: "clean, extremely detailed, best quality, sharp, high-resolution"
+
+data:
+  hq_dir: "<TRAIN_HQ_DIR>"
+  lq_dir: ""
+  use_osediff_degradation: true
+  realsr_train_hq_dir: ""
+  realsr_use_osediff_degradation: true
+  image_size: 512
+  scale_factor: 4
+  num_workers: 8
