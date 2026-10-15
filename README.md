@@ -2,14 +2,15 @@
 
 **Efficient One-Step Diffusion Restoration Model with Compact Token Compression and Linear Attention**
 
-Official implementation, accepted at NeurIPS 2026. [Paper](https://arxiv.org/abs/2605.23451).
+Official implementation, accepted at NeurIPS 2026.
+
+[Paper](https://arxiv.org/abs/2605.23451) · [Model](README.md)
 
 SANA-SR combines a 32× deep-compression autoencoder, a pretrained linear-attention diffusion transformer, and LoRA adaptation for one-step real-world image super-resolution. Training uses reconstruction supervision, frozen-prior alignment, and adapter consistency. Prompt-aware structured pruning reduces deployment cost.
 
 ## Release
 
 - Training, inference, evaluation, and structured pruning code are available.
-- **Pretrained SANA-SR weights: Coming soon.**
 
 ## Installation
 
@@ -105,3 +106,5 @@ The saved pipeline includes the merged adapter and retained transformer blocks. 
 ## Acknowledgements
 
 Built on [SANA](https://github.com/NVlabs/Sana), [OSEDiff](https://github.com/cswry/OSEDiff), [SeeSR](https://github.com/cswry/SeeSR), Diffusers, PEFT, and PyIQA. External models and datasets retain their respective licenses. Repository code is available under the [MIT license](LICENSE).
+
+Model weights: Coming soon.
