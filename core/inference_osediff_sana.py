@@ -23,8 +23,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from osediff_sana.prompt_utils import TargetedPromptExtractor, encode_sana_prompts
-from osediff_sana.hf_compat import import_sana_pipeline, patch_hf_cache_home
+from core.prompt_utils import TargetedPromptExtractor, encode_sana_prompts
+from core.hf_compat import import_sana_pipeline, patch_hf_cache_home
 
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tiff", ".webp"}

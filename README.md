@@ -2,7 +2,7 @@
 
 **Efficient One-Step Diffusion Restoration Model with Compact Token Compression and Linear Attention**
 
-Official implementation, accepted at NeurIPS 2026.
+Official implementation, accepted at NeurIPS 2026. [Paper](https://arxiv.org/abs/2605.23451).
 
 SANA-SR combines a 32× deep-compression autoencoder, a pretrained linear-attention diffusion transformer, and LoRA adaptation for one-step real-world image super-resolution. Training uses reconstruction supervision, frozen-prior alignment, and adapter consistency. Prompt-aware structured pruning reduces deployment cost.
 
@@ -34,7 +34,7 @@ Use shared datasets and pretrained models when available. Set experiment output 
 Set the paths in `configs/sanasr_hqprompt.yaml`, including the pretrained SANA model, HQ training images, RAM, and DAPE. The optional `realsr_train_hq_dir` can be an empty string. HQ images are used to extract the training prompts.
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python osediff_sana/train_osediff_sana.py \
+CUDA_VISIBLE_DEVICES=0 python core/train.py \
   --config configs/sanasr_hqprompt.yaml --gpu 0
 ```
 
@@ -45,7 +45,7 @@ The default configuration uses 512×512 crops, 4× SR, batch size 4, AdamW at `5
 With a trained LoRA adapter:
 
 ```bash
-python osediff_sana/inference_osediff_sana.py \
+python core/inference_osediff_sana.py \
   --sana_path /path/to/Sana_600M_512px_diffusers \
   --lora_path /path/to/checkpoint/lora \
   --input /path/to/LQ --output /path/to/results/SR \
@@ -60,7 +60,7 @@ Standalone inference extracts prompts from LQ images. For the paper's HQ-prompt 
 ## Evaluation
 
 ```bash
-python osediff_sana/evaluate_osediff_sana.py \
+python core/evaluate_osediff_sana.py \
   --sana_path /path/to/Sana_600M_512px_diffusers \
   --lora_path /path/to/checkpoint/lora \
   --lq_dir /path/to/LQ --hq_dir /path/to/HQ \
@@ -82,7 +82,7 @@ For previously generated images, supply `--sr_dir /path/to/SR --hq_dir /path/to/
 Set the calibration-data and pretrained-model paths in `configs/sanasr_prune.yaml`:
 
 ```bash
-python osediff_sana/prune_obsdiff_structured_osediff_sana.py \
+python core/prune_obsdiff_structured_osediff_sana.py \
   --config configs/sanasr_prune.yaml \
   --init_lora_path /path/to/checkpoint/lora \
   --output_path /path/to/results/sanasr_pruned \

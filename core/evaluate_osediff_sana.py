@@ -28,7 +28,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from osediff_sana.inference_osediff_sana import (
+from core.inference_osediff_sana import (
     IMAGE_EXTS,
     clear_cuda_devices,
     load_model,
@@ -37,7 +37,7 @@ from osediff_sana.inference_osediff_sana import (
     sync_cuda_devices,
     super_resolve,
 )
-from osediff_sana.prompt_utils import TargetedPromptExtractor
+from core.prompt_utils import TargetedPromptExtractor
 
 
 def match_reference_file(source_file: Path, ref_map):

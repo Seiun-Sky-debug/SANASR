@@ -22,7 +22,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import torch
-from osediff_sana.hf_compat import import_sana_pipeline, patch_hf_cache_home
+from core.hf_compat import import_sana_pipeline, patch_hf_cache_home
 
 patch_hf_cache_home()
 from torch.utils.data import DataLoader
@@ -35,14 +35,14 @@ try:
 except ImportError as e:
     raise ImportError("Please install lpips first: pip install lpips") from e
 
-from osediff_sana.sana_sr import SanaSRModel
-from osediff_sana.perceptual_losses import DinoPerceptualLoss
-from osediff_sana.prompt_utils import (
+from core.sana_sr import SanaSRModel
+from core.perceptual_losses import DinoPerceptualLoss
+from core.prompt_utils import (
     TargetedPromptExtractor,
     encode_sana_prompts,
     select_prompt_images,
 )
-from osediff_sana.prune_shared import (
+from core.prune_shared import (
     _set_field,
     _slice_container,
     build_train_dataset,

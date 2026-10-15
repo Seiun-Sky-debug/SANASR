@@ -18,7 +18,7 @@ try:
 except ImportError:
     lpips = None
 
-from osediff_sana.dataset import SRDataset
+from core.dataset import SRDataset
 
 
 def load_config(path):

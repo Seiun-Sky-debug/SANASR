@@ -12,7 +12,7 @@ if str(PROJECT_ROOT) not in sys.path:
 import torch
 import torch.nn.functional as F
 import yaml
-from osediff_sana.hf_compat import import_sana_pipeline, patch_hf_cache_home
+from core.hf_compat import import_sana_pipeline, patch_hf_cache_home
 
 patch_hf_cache_home()
 from torch.utils.data import ConcatDataset, DataLoader
@@ -26,10 +26,10 @@ try:
 except ImportError as e:
     raise ImportError("Please install lpips first: pip install lpips") from e
 
-from osediff_sana.dataset import SRDataset
-from osediff_sana.perceptual_losses import DinoPerceptualLoss
-from osediff_sana.sana_sr import SanaSRModel, setup_lora
-from osediff_sana.prompt_utils import (
+from core.dataset import SRDataset
+from core.perceptual_losses import DinoPerceptualLoss
+from core.sana_sr import SanaSRModel, setup_lora
+from core.prompt_utils import (
     TargetedPromptExtractor,
     build_primary_secondary_prompts,
     build_suffix_only_prompts,
@@ -91,7 +91,6 @@ def encode_prompt_batch(pipe: SanaPipeline, prompts, device: torch.device):
 
 
 def resolve_lora_dir(path_str: str):
-    """解析LoRA目录或权重文件路径。"""
     if not path_str:
         return None
     path = Path(path_str)
@@ -783,4 +782,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
